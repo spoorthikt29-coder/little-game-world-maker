@@ -1,23 +1,17 @@
 import { createFileRoute } from "@tanstack/react-router";
+import Game from "@/game/Game";
 
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
 export const Route = createFileRoute("/")({
-  component: Index,
+  ssr: false,
+  head: () => ({
+    meta: [
+      { title: "Mayor Reboot: Save Ecoville – 3D eco city game" },
+      { name: "description", content: "Help Mayor Leafy transform a polluted city through four SDG 12 missions on food waste, recycling and saving water and energy." },
+      { property: "og:title", content: "Mayor Reboot: Save Ecoville" },
+      { property: "og:description", content: "A playable 3D eco city adventure about responsible consumption and production." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
+  component: Game,
 });
-
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
-function Index() {
-  return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
-  );
-}
